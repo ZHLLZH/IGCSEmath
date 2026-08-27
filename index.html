@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>IGCSE 0580 Formula Recall</title>
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="0580 Recall">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23111'/%3E%3Ctext x='90' y='118' font-size='84' font-family='Georgia,serif' fill='%23fff' text-anchor='middle'%3E0580%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#faf9f7; --card:#fff; --ink:#14110f; --mid:#6b625c; --line:#e2ddd7;
+  --accent:#9a3412; --ok:#15803d; --no:#b91c1c; --gold:#a16207;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior:none;
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 28px}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 10px;position:sticky;top:0;background:var(--bg);z-index:5}
+.top h1{font:600 15px/1.2 Georgia,serif;margin:0;flex:1;letter-spacing:.2px}
+.top .sml{font-size:11px;color:var(--mid);font-weight:400}
+.back{border:0;background:none;font-size:15px;color:var(--mid);padding:6px 8px 6px 0;cursor:pointer}
+
+/* home */
+.hero{background:var(--ink);color:#fff;border-radius:14px;padding:20px 18px;margin-bottom:14px}
+.hero .big{font:700 42px/1 Georgia,serif}
+.hero .lab{font-size:13px;opacity:.72;margin-top:5px}
+.hero .sub{font-size:12px;opacity:.55;margin-top:10px}
+
+.btn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px;margin-bottom:9px;font-size:16px;color:var(--ink);cursor:pointer}
+.btn:active{background:#f2efeb}
+.btn b{display:block;font-weight:600}
+.btn span{display:block;font-size:12.5px;color:var(--mid);margin-top:2px}
+.btn:disabled{opacity:.4}
+
+.seg{display:flex;gap:6px;margin:4px 0 14px}
+.seg button{flex:1;padding:9px 4px;font-size:12.5px;border:1px solid var(--line);background:var(--card);
+  border-radius:9px;color:var(--mid);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+.seglab{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--mid);margin:16px 0 6px}
+
+/* card */
+.prog{height:3px;background:var(--line);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 18px;min-height:230px;
+  display:flex;flex-direction:column}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mid);
+  letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px}
+.star{color:var(--gold);letter-spacing:0}
+.cue{font:600 25px/1.3 Georgia,serif;margin-bottom:6px}
+.ask{font:400 19px/1.45 Georgia,serif;color:#2c2622}
+.hint{font-size:12px;color:var(--mid);margin-top:10px;font-style:italic}
+.rev{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.rev .fm{font:600 19px/1.5 Georgia,serif;margin-bottom:12px}
+.rev .an{font-size:15px;color:#2c2622}
+.rev .an em{font-style:normal;color:var(--mid);font-size:12px;letter-spacing:.5px;
+  text-transform:uppercase;display:block;margin-bottom:3px}
+sup{font-size:66%}
+
+.inp{width:100%;font:400 21px/1.3 Georgia,serif;padding:13px 12px;border:1.5px solid var(--line);
+  border-radius:10px;background:#fff;color:var(--ink);margin-top:16px;-webkit-appearance:none}
+.inp:focus{outline:none;border-color:var(--ink)}
+.tip{font-size:11.5px;color:var(--mid);margin-top:8px;font-style:italic}
+.hintbtn{background:none;border:0;color:var(--mid);font-size:12.5px;text-decoration:underline;
+  padding:9px 0 0;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;
+  padding:13px 14px;margin-top:9px;font:600 15px/1.4 Georgia,serif;color:var(--ink);cursor:pointer}
+.opt:active{background:#f2efeb}
+.opt.right{border-color:var(--ok);background:#f2f9f4;color:var(--ok)}
+.opt.wrong{border-color:var(--no);background:#fdf3f3;color:var(--no)}
+.opt:disabled{opacity:.55}
+.verdict{font:700 13px/1 sans-serif;letter-spacing:.8px;text-transform:uppercase;padding:9px 12px;
+  border-radius:8px;margin-bottom:14px}
+.verdict.g{background:#eaf5ee;color:var(--ok)}
+.verdict.r{background:#fbeeee;color:var(--no)}
+.yours{font:400 16px/1.4 Georgia,serif;color:var(--mid);margin-bottom:10px}
+.yours b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:9px;margin-top:14px}
+.acts button{flex:1;padding:16px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  font-size:15px;font-weight:600;cursor:pointer}
+.show{background:var(--ink);color:#fff;border-color:var(--ink)}
+.yes{color:var(--ok);border-color:#bfe0c8}
+.no{color:var(--no);border-color:#eecccc}
+
+/* lists */
+.grp{font:600 12px/1 sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#fff;background:var(--ink);
+  padding:6px 10px;border-radius:6px;margin:18px 0 8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:7px}
+.row .id{font-size:11px;color:var(--mid);font-weight:700}
+.row .fm{font:600 14.5px/1.4 Georgia,serif;margin:2px 0 4px}
+.row .qq{font-size:13px;color:var(--mid);font-style:italic}
+.row .aa{font-size:13px;color:var(--ok);margin-top:3px;display:none}
+.row.open .aa{display:block}
+
+/* stats */
+.bar{display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:13px}
+.bar .bn{width:78px;color:var(--mid);font-size:12px}
+.bar .bt{flex:1;height:16px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar .bt i{display:block;height:100%;background:var(--ink)}
+.bar .bv{width:26px;text-align:right;font-weight:600}
+.note{font-size:12.5px;color:var(--mid);line-height:1.5;margin:14px 0}
+.danger{color:var(--no);border-color:#eecccc}
+.score{font:700 56px/1 Georgia,serif;text-align:center;margin:26px 0 6px}
+.scoresub{text-align:center;color:var(--mid);font-size:14px;margin-bottom:22px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button class="back hide" id="back">‹ Back</button>
+    <h1 id="ttl">IGCSE 0580 Extended<br><span class="sml">Formulas the exam does not give you</span></h1>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+/* ---------- DATA: [id, topic, cue, formula, question, answer, stars] ---------- */
+const T=["Number & Percentages","Indices & Surds","Algebra & Sequences","Coordinate Geometry",
+"Angles & Polygons","Arcs & Sectors","Circle Theorems","Similarity","Pythagoras & Trigonometry",
+"Vectors & Transformations","Statistics","Probability","Sets & Venn Diagrams","Exam Conventions"];
+
+const D=[
+[1,0,"Percentage change","Percentage change = (change ÷ original) × 100","40 increases to 50. Find the percentage increase.","25%",0],
+[2,0,"Reverse percentage","original = new ÷ (1 ± r/100)","After a 20% increase an item costs £60. What was the original price?","£50",1],
+[3,0,"Simple interest","I = Prt ÷ 100","£400 for 3 years at 5% per year. How much interest?","£60",0],
+[4,0,"Compound interest","V = P(1 + r/100)<sup>n</sup>","£200 for 2 years at 10% per year. Total value?","£242",1],
+[5,0,"Exponential decay","Same formula as compound interest, with r negative","800 decreases by 50% each year. Value after 3 years?","100",0],
+[6,0,"Speed and density","speed = distance ÷ time&nbsp;&nbsp; density = mass ÷ volume","Mass 12 g, volume 5 cm³. Find the density.","2.4 g/cm³",0],
+[7,0,"Standard form","a × 10<sup>n</sup>, where 1 ≤ a &lt; 10","Write 0.00034 in standard form.","3.4 × 10⁻⁴",0],
+[8,0,"Bounds of a measurement","A value given to the nearest d lies within ± d/2","A length is 12 cm to the nearest cm. Lower bound?","11.5 cm",0],
+[9,0,"Bounds in calculations","+ and × agree (max with max). − and ÷ swap (max with min).","a = 8 ± 0.5 and b = 2 ± 0.5. Upper bound of a − b?","7 (= 8.5 − 1.5)",1],
+[10,0,"Squares, cubes and roots","Recall squares to 15², cubes of 1–5 and 10, and their roots","Write down 13² and the cube root of 125.","169 and 5",1],
+[11,1,"Index laws","a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup>&nbsp;&nbsp; a<sup>m</sup>÷a<sup>n</sup> = a<sup>m−n</sup>&nbsp;&nbsp; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>","Simplify x⁵ ÷ x² × x","x⁴",0],
+[12,1,"Zero and negative indices","a<sup>0</sup> = 1&nbsp;&nbsp; a<sup>−n</sup> = 1 ÷ a<sup>n</sup>","Evaluate 2⁻³","1/8",0],
+[13,1,"Fractional indices","a<sup>1/n</sup> = <sup>n</sup>√a&nbsp;&nbsp; a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup>","Evaluate 8<sup>2/3</sup>","4",1],
+[14,1,"Multiplying and dividing surds","√a × √b = √(ab)&nbsp;&nbsp; √a ÷ √b = √(a/b)","Simplify √8 × √2","4",0],
+[15,1,"Rationalising the denominator","Multiply top and bottom by √a, or by the conjugate","Write 6/√3 in its simplest form.","2√3",1],
+[16,2,"Difference of two squares","a² − b² = (a + b)(a − b)","Factorise x² − 49","(x + 7)(x − 7)",0],
+[17,2,"Completing the square","x² + bx + c = (x + b/2)² − (b/2)² + c","Write x² + 6x + 1 in completed-square form.","(x + 3)² − 8",0],
+[18,2,"The discriminant","b² − 4ac &gt; 0 two roots, = 0 one root, &lt; 0 no real roots","How many real roots has x² + 4x + 4 = 0?","One, since b² − 4ac = 0",1],
+[19,2,"Linear sequence","n<sup>th</sup> term = a + (n − 1)d","Find the n<sup>th</sup> term of 5, 8, 11, …","3n + 2",0],
+[20,2,"Quadratic sequence","Second difference = 2a, where a is the coefficient of n²","A quadratic sequence has second difference 6. Find a.","3",0],
+[21,2,"Exponential sequence","n<sup>th</sup> term = a·r<sup>n−1</sup>","Find the n<sup>th</sup> term of 3, 6, 12, …","3 × 2<sup>n−1</sup>",0],
+[22,2,"Direct proportion","y = kx, and also kx², kx³, k√x","y ∝ x². When x = 2, y = 12. Find y when x = 3.","27",0],
+[23,2,"Inverse proportion","y = k/x, and also k/x², k/x³, k/√x","y ∝ 1/x. When x = 2, y = 6. Find y when x = 4.","3",0],
+[24,2,"Composite and inverse functions","fg(x) = f(g(x)). For the inverse, set y = f(x) and make x the subject.","f(x) = 2x + 1. Find f⁻¹(x).","(x − 1)/2",0],
+[25,3,"Gradient","m = (y₂ − y₁) ÷ (x₂ − x₁)","Find the gradient of the line through (1, 2) and (3, 8).","3",0],
+[26,3,"Equation of a straight line","y = mx + c, where c is the y-intercept","Equation of the line through (0, −1) with gradient 2?","y = 2x − 1",0],
+[27,3,"Midpoint","( (x₁ + x₂)/2 , (y₁ + y₂)/2 )","Find the midpoint of (2, 3) and (6, 9).","(4, 6)",0],
+[28,3,"Length of a line segment","√[(x₂ − x₁)² + (y₂ − y₁)²]","Find the distance from (0, 0) to (3, 4).","5",1],
+[29,3,"Parallel and perpendicular","Parallel: m₁ = m₂&nbsp;&nbsp; Perpendicular: m₁ × m₂ = −1","Gradient of any line perpendicular to y = 2x + 1?","−1/2",1],
+[30,4,"Sum of interior angles","(n − 2) × 180°","Sum of the interior angles of an octagon?","1080°",0],
+[31,4,"Exterior angles","They sum to 360°, so each one of a regular polygon = 360° ÷ n","Each exterior angle of a regular decagon?","36°",0],
+[32,4,"Angles in parallel lines","Corresponding equal, alternate equal, co-interior supplementary","Two co-interior angles add up to what?","180°",0],
+[33,5,"Arc length","(θ ÷ 360) × 2πr","r = 6 and θ = 60°. Arc length in terms of π?","2π",1],
+[34,5,"Sector area","(θ ÷ 360) × πr²","r = 6 and θ = 60°. Sector area in terms of π?","6π",1],
+[35,6,"Angle in a semicircle","The angle in a semicircle is 90°","A triangle has the diameter as one side. The angle opposite it?","90°",0],
+[36,6,"Angle at the centre","Angle at the centre = 2 × angle at the circumference","The angle at the circumference is 40°. Angle at the centre?","80°",0],
+[37,6,"Angles in the same segment","Angles in the same segment are equal","Two angles stand on the same arc. What is true of them?","They are equal",0],
+[38,6,"Cyclic quadrilateral","Opposite angles of a cyclic quadrilateral add to 180°","One angle is 110°. Find the opposite angle.","70°",0],
+[39,6,"Alternate segment theorem","The angle between a tangent and a chord equals the angle in the alternate segment","The tangent–chord angle is 55°. Angle in the alternate segment?","55°",1],
+[40,6,"Tangent and radius","A tangent is perpendicular to the radius at the point of contact","Angle between tangent and radius at the point of contact?","90°",0],
+[41,6,"Two tangents from a point","Two tangents drawn from an external point are equal in length","From P, PA = 8. Find PB, the other tangent.","8",0],
+[42,6,"Perpendicular to a chord","The perpendicular from the centre bisects the chord","A chord is 10 long. Distance from the foot of the perpendicular to one end?","5",0],
+[43,6,"Equal chords","Equal chords are equidistant from the centre","Two chords are equal in length. What follows?","They are the same distance from the centre",0],
+[44,7,"Ratios in similar shapes","Length ratio k → area ratio k² → volume ratio k³","Two similar solids have lengths in ratio 2 : 3. Volume ratio?","8 : 27",1],
+[45,7,"Similar triangles","Equal angles, and corresponding sides in the same proportion","How many pairs of equal angles prove two triangles similar?","Two",0],
+[46,8,"Pythagoras' theorem","a² + b² = c², where c is the hypotenuse","Legs of 5 and 12. Find the hypotenuse.","13",1],
+[47,8,"The three trig ratios","sin = opp/hyp&nbsp;&nbsp; cos = adj/hyp&nbsp;&nbsp; tan = opp/adj","Opposite 3, hypotenuse 5. Find sin θ.","3/5",0],
+[48,8,"Exact values (I)","sin 30° = ½&nbsp;&nbsp; cos 60° = ½&nbsp;&nbsp; tan 45° = 1","Write down sin 30° and tan 45° without a calculator.","½ and 1",1],
+[49,8,"Exact values (II)","sin 60° = cos 30° = √3/2&nbsp;&nbsp; tan 60° = √3","Give the exact value of cos 30°.","√3/2",1],
+[50,8,"Exact values (III)","sin 45° = cos 45° = √2/2&nbsp;&nbsp; tan 30° = √3/3","Give the exact value of sin 45°.","√2/2",1],
+[51,8,"Choosing sine or cosine rule","Three sides, or two sides and the included angle → cosine rule. Otherwise sine rule.","Three sides known and you need an angle. Which rule?","The cosine rule",0],
+[52,8,"The obtuse case","sin x = sin (180° − x), so there may be two answers","sin x = sin 40°. Other solution between 0° and 180°?","140°",0],
+[53,8,"Bearings","Measured clockwise from north, always written with three figures","What is the bearing of due west?","270°",0],
+[54,8,"Angles in 3D","Project the sloping line onto the base, then use right-angled triangles","Finding the angle between a line and a plane — first step?","Project the line onto the base and draw that projection",0],
+[55,9,"Magnitude of a vector","|v| = √(x² + y²)","Find the magnitude of the column vector (6, 8).","10",1],
+[56,9,"Translation and reflection","Translation: give the column vector. Reflection: give the mirror line.","To describe a reflection fully, what must you state?","The equation of the mirror line",0],
+[57,9,"Describing a rotation","Centre, angle and direction — all three are needed","Which three pieces of information describe a rotation?","Centre, angle, direction",1],
+[58,9,"Describing an enlargement","Centre and scale factor k, where k may be negative or fractional","If k = −2, on which side of the centre is the image?","The opposite side, and twice as large",0],
+[59,10,"Mean from a frequency table","Mean = Σfx ÷ Σf, using midpoints for grouped data","Σfx = 120 and Σf = 8. Find the mean.","15",0],
+[60,10,"Frequency density","Frequency density = frequency ÷ class width","Frequency 24 and class width 4. Find the frequency density.","6",2],
+[61,10,"Reading a histogram","The <b>area</b> of a bar is the frequency, not its height","Density 5 and class width 3. Find the frequency.","15",2],
+[62,10,"Quartiles from cumulative frequency","LQ at n/4, median at n/2, UQ at 3n/4","n = 40. Which value on the vertical axis gives the UQ?","30",0],
+[63,10,"Interquartile range","IQR = UQ − LQ","UQ = 18 and LQ = 11. Find the IQR.","7",0],
+[64,10,"Line of best fit","It must pass through the mean point (x̄, ȳ)","Which point must a line of best fit pass through?","The mean point (x̄, ȳ)",0],
+[65,11,"Complementary events","P(not A) = 1 − P(A)","P(rain) = 0.3. Find P(no rain).","0.7",0],
+[66,11,"Mutually exclusive events","P(A or B) = P(A) + P(B)","Probability of rolling a 1 or a 2 on a fair dice?","1/3",0],
+[67,11,"Independent events","P(A and B) = P(A) × P(B)","Probability of two heads in two coin tosses?","1/4",0],
+[68,11,"Tree diagrams","Multiply along branches, add between them","For \"exactly one red\", which paths do you add?","Red-then-white plus white-then-red",1],
+[69,11,"Without replacement","The second denominator drops by 1, and the numerator changes too","5 balls, 3 red. P(two reds, without replacement)?","3/5 × 2/4 = 3/10",1],
+[70,12,"Set notation (I)","∪ union&nbsp; ∩ intersection&nbsp; A′ complement&nbsp; 𝓔 universal&nbsp; ∅ empty","Write \"neither A nor B happens\" in set notation.","(A∪B)′ or A′∩B′",0],
+[71,12,"Set notation (II)","∈ is a member&nbsp; ∉ is not&nbsp; ⊆ subset&nbsp; ⊈ not a subset&nbsp; n(A) number of elements","Are proper subsets still examined at Extended?","No — they were removed from the syllabus",0],
+[72,12,"Elements in a union","n(A∪B) = n(A) + n(B) − n(A∩B)","n(A) = 7, n(B) = 5, n(A∩B) = 2. Find n(A∪B).","10",0],
+[73,13,"Rounding conventions","Unless told otherwise: 3 significant figures, angles to 1 decimal place","Your working gives 12.3456. What do you write?","12.3",0],
+[74,13,"Rounding during working","Never round in the middle — keep full accuracy until the final answer","What happens if you use 3.14 instead of the full value of π?","The final answer drifts and accuracy marks are lost",0],
+[75,13,"Constructions","Leave your arcs showing — rubbing them out loses the mark","Which construction must you do with compasses?","A triangle given three sides (bisectors are not required)",1]
+];
+
+/* ---------- STATE ---------- */
+const KEY="igcse0580.recall.v1";
+const IVL=[0,1,3,7,14];               // days for boxes 1..5
+let S=load();
+function load(){
+  try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.c)return r}catch(e){}
+  const c={};D.forEach(d=>c[d[0]]={b:1,due:0,seen:0,miss:0});
+  return {c:c,mode:"both",done:0};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const today=()=>Math.floor(Date.now()/864e5);
+const due=()=>D.filter(d=>S.c[d[0]].due<=today());
+const item=i=>D.find(d=>d[0]===i);
+
+/* ---------- ROUTER ---------- */
+const app=document.getElementById("app"),back=document.getElementById("back"),ttl=document.getElementById("ttl");
+let stack=[];
+function go(fn,name){stack.push(name);render(fn)}
+function render(fn){app.innerHTML="";fn(app);window.scrollTo(0,0)}
+back.onclick=()=>{stack=[];home()};
+function setTitle(t,s){
+  ttl.innerHTML = s ? t+'<br><span class="sml">'+s+'</span>' : t;
+  back.classList.toggle("hide",stack.length===0);
+}
+
+/* ---------- HOME ---------- */
+function home(){
+  stack=[];
+  setTitle("IGCSE 0580 Extended","Formulas the exam does not give you");
+  render(el=>{
+    const n=due().length, mastered=D.filter(d=>S.c[d[0]].b===5).length;
+    el.innerHTML=`
+      <div class="hero">
+        <div class="big">${n}</div>
+        <div class="lab">${n===1?"card":"cards"} due for review today</div>
+        <div class="sub">${mastered} of 75 mastered · work every question out on paper, no calculator</div>
+      </div>
+      <div class="seglab">How to be tested</div>
+      <div class="seg" id="seg">
+        <button data-d="solve">Solve it<br>type the answer</button>
+        <button data-d="pick">Pick the rule<br>choose from four</button>
+        <button data-d="both">Mix</button>
+      </div>
+      <button class="btn" id="rev"><b>Review${n?" ("+n+")":""}</b><span>Spaced repetition, 20 cards at a time — the main way to use this</span></button>
+      <button class="btn" id="top"><b>Practise a topic</b><span>Work through one section at a time</span></button>
+      <button class="btn" id="spt"><b>Spot check</b><span>10 random cards, scored — hand the phone over</span></button>
+      <button class="btn" id="brw"><b>Browse all 75</b><span>Read-only reference, same numbering as the paper sheet</span></button>
+      <button class="btn" id="sts"><b>Progress</b><span>See what is still weak</span></button>`;
+    [...el.querySelectorAll("#seg button")].forEach(b=>{
+      if(b.dataset.d===(S.mode||"both"))b.classList.add("on");
+      b.onclick=()=>{S.mode=b.dataset.d;save();home()};
+    });
+    el.querySelector("#rev").onclick=()=>{
+      const q=due(); if(!q.length){alert("Nothing due right now. Try a topic or a spot check.");return}
+      go(a=>session(a,shuffle(q).slice(0,20).map(d=>d[0]),"Review",true),"s");
+    };
+    el.querySelector("#top").onclick=()=>go(topics,"t");
+    el.querySelector("#spt").onclick=()=>go(a=>session(a,shuffle(D.slice()).slice(0,10).map(d=>d[0]),"Spot check",true,true),"s");
+    el.querySelector("#brw").onclick=()=>go(browse,"b");
+    el.querySelector("#sts").onclick=()=>go(stats,"st");
+  });
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- TOPIC PICKER ---------- */
+function topics(el){
+  setTitle("Practise a topic","Pick a section");
+  let h="";
+  T.forEach((t,i)=>{
+    const set=D.filter(d=>d[1]===i), w=set.filter(d=>S.c[d[0]].b<=2).length;
+    h+=`<button class="btn" data-t="${i}"><b>${i+1}. ${t}</b><span>${set.length} cards${w?" · "+w+" still weak":""}</span></button>`;
+  });
+  el.innerHTML=h;
+  [...el.querySelectorAll("[data-t]")].forEach(b=>b.onclick=()=>{
+    const ids=D.filter(d=>d[1]==b.dataset.t).map(d=>d[0]);
+    render(a=>session(a,ids,T[b.dataset.t],true));
+  });
+}
+
+/* ---------- SESSION ---------- */
+function strip(h){return String(h).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">")}
+const SUP={"\u2070":"0","\u00b9":"1","\u00b2":"2","\u00b3":"3","\u2074":"4","\u2075":"5",
+  "\u2076":"6","\u2077":"7","\u2078":"8","\u2079":"9","\u207b":"-","\u207a":"+"};
+function norm(x){
+  return strip(x).toLowerCase()
+    .replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207a\u207b]/g,c=>SUP[c])
+    .replace(/sqrt|root/g,"\u221a").replace(/pi(?![a-z])/g,"\u03c0")
+    .replace(/[\u00d7\u22c5]/g,"*").replace(/[\u00f7]/g,"/")
+    .replace(/[\u2212\u2013\u2014]/g,"-")
+    .replace(/(\d)\s*[x*]\s*(\d)/g,"$1*$2")
+    .replace(/\^/g,"")
+    .replace(/[\u00a3$\u20ac\u00b0%"']/g,"")
+    .replace(/\s+|,/g,"")
+    .replace(/^the/,"").replace(/\.$/,"");
+}
+/* everything we will accept as a right answer */
+function accepts(ans){
+  const a=strip(ans), out=[a];
+  const par=a.match(/^([^(]+)\(/);        if(par) out.push(par[1]);
+  const eq=a.split("=");                  if(eq.length>1) out.push(eq[eq.length-1]);
+  return out.map(norm).filter(Boolean);
+}
+function graded(typed,ans){
+  const t=norm(typed); if(!t) return false;
+  const a=strip(ans);
+  if(/ and /i.test(a)) return a.split(/ and /i).every(p=>t.includes(norm(p)));
+  return accepts(ans).some(x=>x===t);
+}
+/* prose answers are unfair to type on a phone -> those always use Pick the rule */
+function typeable(ans){const a=strip(ans);return /\d/.test(a)||a.length<=14}
+function options(d){
+  let pool=D.filter(x=>x[0]!==d[0]&&x[1]===d[1]);
+  if(pool.length<3) pool=pool.concat(D.filter(x=>x[0]!==d[0]&&x[1]!==d[1]));
+  return shuffle([d[3]].concat(shuffle(pool).slice(0,3).map(x=>x[3])));
+}
+
+function session(el,ids,label,updates,scored){
+  let i=0,ok=0,hinted=false;
+  draw();
+
+  function pickMode(d){
+    if(!typeable(d[5])) return "pick";
+    const m=S.mode||"both";
+    return m==="both" ? (Math.random()<.5?"solve":"pick") : m;
+  }
+  function head(d,mode){
+    const st=S.c[d[0]];
+    return `<div class="prog"><i style="width:${i/ids.length*100}%"></i></div>
+      <div class="card">
+        <div class="meta"><span>${T[d[1]]} · #${d[0]}</span>
+          <span class="star">${"★".repeat(d[6])}${st.b===5?" &nbsp;mastered":""}</span></div>
+        <div class="ask">${d[4]}</div>
+        <div id="body"></div>
+      </div>`;
+  }
+  function draw(){
+    if(i>=ids.length) return finish();
+    const d=item(ids[i]), mode=pickMode(d);
+    hinted=false;
+    setTitle(label,"Card "+(i+1)+" of "+ids.length);
+    el.innerHTML=head(d,mode);
+    mode==="solve" ? askType(d) : askPick(d);
+  }
+
+  /* ---- mode A: type the answer ---- */
+  function askType(d){
+    document.getElementById("body").innerHTML=
+      `<input class="inp" id="in" type="text" inputmode="text" autocomplete="off"
+        autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Your answer">
+       <div class="tip">Work it out on paper first. No calculator. Type root3 for √3.</div>
+       <button class="hintbtn" id="hb">Show me the rule I need</button>`;
+    el.insertAdjacentHTML("beforeend",
+      `<div class="acts"><button class="show" id="go">Check my answer</button></div>`);
+    const inp=document.getElementById("in");
+    document.getElementById("hb").onclick=()=>{
+      hinted=true;
+      document.getElementById("hb").outerHTML=
+        `<div class="rev"><div class="fm">${d[3]}</div>
+         <div class="tip">Hint used — this card will come round again.</div></div>`;
+    };
+    document.getElementById("go").onclick=()=>check(d,inp.value);
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")check(d,inp.value)});
+    setTimeout(()=>{try{inp.focus()}catch(e){}},60);
+  }
+  function check(d,typed){
+    const right=graded(typed,d[5]);
+    el.innerHTML=head(d,"solve");
+    document.getElementById("body").innerHTML=
+      `<div class="rev">
+         <div class="verdict ${right?"g":"r"}">${right?"Correct":"Not a match"}</div>
+         <div class="yours">You wrote: <b>${(typed||"— nothing —").replace(/[<>]/g,"")}</b></div>
+         <div class="an"><em>Answer</em>${d[5]}</div>
+         <div class="fm" style="margin-top:14px">${d[3]}</div>
+       </div>`;
+    el.insertAdjacentHTML("beforeend", right
+      ? `<div class="acts"><button class="show" id="nx">Next</button></div>`
+      : `<div class="acts"><button class="no" id="bn">I got it wrong</button>
+         <button class="yes" id="by">Mine was right</button></div>`);
+    if(right){ document.getElementById("nx").onclick=()=>mark(true) }
+    else{
+      document.getElementById("bn").onclick=()=>mark(false);
+      document.getElementById("by").onclick=()=>mark(true);
+    }
+  }
+
+  /* ---- mode B: pick the rule ---- */
+  function askPick(d){
+    const opts=options(d);
+    document.getElementById("body").innerHTML=
+      `<div class="tip" style="margin:14px 0 2px">Which rule do you need here?</div>`+
+      opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("");
+    [...el.querySelectorAll(".opt")].forEach(b=>b.onclick=()=>{
+      const right=opts[b.dataset.k]===d[3];
+      [...el.querySelectorAll(".opt")].forEach(x=>{
+        x.disabled=true;
+        if(opts[x.dataset.k]===d[3])x.classList.add("right");
+        else if(x===b)x.classList.add("wrong");
+      });
+      el.insertAdjacentHTML("beforeend",
+        `<div class="card" style="min-height:0;margin-top:10px">
+           <div class="verdict ${right?"g":"r"}">${right?"Right rule":"That was the wrong rule"}</div>
+           <div class="an"><em>Answer</em>${d[5]}</div></div>
+         <div class="acts"><button class="show" id="nx">Next</button></div>`);
+      document.getElementById("nx").onclick=()=>mark(right);
+      try{document.getElementById("nx").scrollIntoView({block:"nearest"})}catch(e){}
+    });
+  }
+
+  /* ---- scoring ---- */
+  function mark(good){
+    const c=S.c[ids[i]];
+    c.seen++; if(!good)c.miss++;
+    if(updates){
+      if(!good) c.b=1;
+      else if(hinted) c.b=Math.max(1,c.b);      // hint used: hold, do not promote
+      else c.b=Math.min(5,c.b+1);
+      c.due=today()+IVL[c.b-1];
+    }
+    if(good&&!hinted)ok++;
+    save(); i++; draw();
+  }
+  function finish(){
+    setTitle(label,"Finished");
+    const pct=Math.round(ok/ids.length*100);
+    const weak=ids.filter(id=>S.c[id].b<=2);
+    el.innerHTML=`
+      <div class="score">${ok}/${ids.length}</div>
+      <div class="scoresub">${scored?pct+"% correct":"Session complete"}</div>
+      ${weak.length?`<div class="note"><b>Still weak — go back to these:</b><br>
+        ${weak.map(m=>"#"+m).join(", ")}</div>`:`<div class="note">Nothing weak left in this set. Good.</div>`}
+      <button class="btn" id="ag"><b>Go again</b><span>Same set, reshuffled</span></button>
+      <button class="btn" id="hm"><b>Home</b></button>`;
+    document.getElementById("ag").onclick=()=>render(a=>session(a,shuffle(ids),label,updates,scored));
+    document.getElementById("hm").onclick=home;
+  }
+}
+
+/* ---------- BROWSE ---------- */
+function browse(el){
+  setTitle("All 75 formulas","Tap a card to show its answer");
+  let h="",last=-1;
+  D.forEach(d=>{
+    if(d[1]!==last){h+=`<div class="grp">${d[1]+1}. ${T[d[1]]}</div>`;last=d[1]}
+    h+=`<div class="row" data-i="${d[0]}">
+      <div class="id">#${d[0]} <span class="star">${"★".repeat(d[6])}</span></div>
+      <div class="fm">${d[3]}</div>
+      <div class="qq">${d[4]}</div>
+      <div class="aa">→ ${d[5]}</div></div>`;
+  });
+  el.innerHTML=h;
+  [...el.querySelectorAll(".row")].forEach(r=>r.onclick=()=>r.classList.toggle("open"));
+}
+
+/* ---------- STATS ---------- */
+function stats(el){
+  setTitle("Progress","Where the marks are still leaking");
+  const box=[0,0,0,0,0];D.forEach(d=>box[S.c[d[0]].b-1]++);
+  const names=["New / wrong","Learning","Getting there","Nearly there","Mastered"];
+  let h="";
+  box.forEach((v,i)=>{h+=`<div class="bar"><span class="bn">${names[i]}</span>
+    <span class="bt"><i style="width:${v/75*100}%"></i></span><span class="bv">${v}</span></div>`});
+  const weak=D.filter(d=>S.c[d[0]].seen>0&&S.c[d[0]].miss/S.c[d[0]].seen>=.4)
+              .sort((a,b)=>S.c[b[0]].miss-S.c[a[0]].miss).slice(0,12);
+  h+=`<div class="seglab">Most often missed</div>`;
+  h+= weak.length
+    ? weak.map(d=>`<div class="row"><div class="id">#${d[0]} · ${T[d[1]]} · missed ${S.c[d[0]].miss} of ${S.c[d[0]].seen}</div>
+        <div class="fm">${d[2]}</div></div>`).join("")
+    : `<div class="note">Not enough data yet. Do a few sessions first.</div>`;
+  h+=`<div class="note">Progress is saved on this phone only. Clearing the browser's site data will reset it.</div>
+      <button class="btn danger" id="rs"><b>Reset all progress</b></button>`;
+  el.innerHTML=h;
+  document.getElementById("rs").onclick=()=>{
+    if(confirm("Reset all progress? This cannot be undone."))
+    {localStorage.removeItem(KEY);S=load();home()}
+  };
+}
+
+/* ---------- BOOT ---------- */
+home();
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
