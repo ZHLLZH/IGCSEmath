@@ -58,6 +58,7 @@ body{
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mid);
   letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px}
 .star{color:var(--gold);letter-spacing:0}
+.given{display:inline-block;font:700 9.5px/1 sans-serif;letter-spacing:.6px;color:#1d4ed8;border:1px solid #93c5fd;border-radius:4px;padding:2px 4px;vertical-align:1px}
 .cue{font:600 25px/1.3 Georgia,serif;margin-bottom:6px}
 .ask{font:400 19px/1.45 Georgia,serif;color:#2c2622}
 .hint{font-size:12px;color:var(--mid);margin-top:10px;font-style:italic}
@@ -121,93 +122,159 @@ sup{font-size:66%}
 <div class="wrap">
   <div class="top">
     <button class="back hide" id="back">‹ Back</button>
-    <h1 id="ttl">IGCSE 0580 Extended<br><span class="sml">Formulas the exam does not give you</span></h1>
+    <h1 id="ttl">IGCSE 0580 Extended<br><span class="sml">Every formula — GIVEN ones are printed on page 2</span></h1>
   </div>
   <div id="app"></div>
 </div>
 
 <script>
-/* ---------- DATA: [id, topic, cue, formula, question, answer, stars] ---------- */
-const T=["Number & Percentages","Indices & Surds","Algebra & Sequences","Coordinate Geometry",
-"Angles & Polygons","Arcs & Sectors","Circle Theorems","Similarity","Pythagoras & Trigonometry",
-"Vectors & Transformations","Statistics","Probability","Sets & Venn Diagrams","Exam Conventions"];
+/* ---------- DATA: [id, topic, cue, formula, question, answer, stars, given-on-paper] ---------- */
+const T=["Number & Percentages", "Indices & Surds", "Algebra & Sequences", "Graphs & Differentiation", "Coordinate Geometry", "Angles & Polygons", "Circle Theorems", "Similarity", "Mensuration", "Pythagoras & Trigonometry", "Vectors & Transformations", "Probability", "Statistics", "Sets & Venn Diagrams", "Exam Conventions"];
 
 const D=[
-[1,0,"Percentage change","Percentage change = (change ÷ original) × 100","40 increases to 50. Find the percentage increase.","25%",0],
-[2,0,"Reverse percentage","original = new ÷ (1 ± r/100)","After a 20% increase an item costs £60. What was the original price?","£50",1],
-[3,0,"Simple interest","I = Prt ÷ 100","£400 for 3 years at 5% per year. How much interest?","£60",0],
-[4,0,"Compound interest","V = P(1 + r/100)<sup>n</sup>","£200 for 2 years at 10% per year. Total value?","£242",1],
-[5,0,"Exponential decay","Same formula as compound interest, with r negative","800 decreases by 50% each year. Value after 3 years?","100",0],
-[6,0,"Speed and density","speed = distance ÷ time&nbsp;&nbsp; density = mass ÷ volume","Mass 12 g, volume 5 cm³. Find the density.","2.4 g/cm³",0],
-[7,0,"Standard form","a × 10<sup>n</sup>, where 1 ≤ a &lt; 10","Write 0.00034 in standard form.","3.4 × 10⁻⁴",0],
-[8,0,"Bounds of a measurement","A value given to the nearest d lies within ± d/2","A length is 12 cm to the nearest cm. Lower bound?","11.5 cm",0],
-[9,0,"Bounds in calculations","+ and × agree (max with max). − and ÷ swap (max with min).","a = 8 ± 0.5 and b = 2 ± 0.5. Upper bound of a − b?","7 (= 8.5 − 1.5)",1],
-[10,0,"Squares, cubes and roots","Recall squares to 15², cubes of 1–5 and 10, and their roots","Write down 13² and the cube root of 125.","169 and 5",1],
-[11,1,"Index laws","a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup>&nbsp;&nbsp; a<sup>m</sup>÷a<sup>n</sup> = a<sup>m−n</sup>&nbsp;&nbsp; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>","Simplify x⁵ ÷ x² × x","x⁴",0],
-[12,1,"Zero and negative indices","a<sup>0</sup> = 1&nbsp;&nbsp; a<sup>−n</sup> = 1 ÷ a<sup>n</sup>","Evaluate 2⁻³","1/8",0],
-[13,1,"Fractional indices","a<sup>1/n</sup> = <sup>n</sup>√a&nbsp;&nbsp; a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup>","Evaluate 8<sup>2/3</sup>","4",1],
-[14,1,"Multiplying and dividing surds","√a × √b = √(ab)&nbsp;&nbsp; √a ÷ √b = √(a/b)","Simplify √8 × √2","4",0],
-[15,1,"Rationalising the denominator","Multiply top and bottom by √a, or by the conjugate","Write 6/√3 in its simplest form.","2√3",1],
-[16,2,"Difference of two squares","a² − b² = (a + b)(a − b)","Factorise x² − 49","(x + 7)(x − 7)",0],
-[17,2,"Completing the square","x² + bx + c = (x + b/2)² − (b/2)² + c","Write x² + 6x + 1 in completed-square form.","(x + 3)² − 8",0],
-[18,2,"The discriminant","b² − 4ac &gt; 0 two roots, = 0 one root, &lt; 0 no real roots","How many real roots has x² + 4x + 4 = 0?","One, since b² − 4ac = 0",1],
-[19,2,"Linear sequence","n<sup>th</sup> term = a + (n − 1)d","Find the n<sup>th</sup> term of 5, 8, 11, …","3n + 2",0],
-[20,2,"Quadratic sequence","Second difference = 2a, where a is the coefficient of n²","A quadratic sequence has second difference 6. Find a.","3",0],
-[21,2,"Exponential sequence","n<sup>th</sup> term = a·r<sup>n−1</sup>","Find the n<sup>th</sup> term of 3, 6, 12, …","3 × 2<sup>n−1</sup>",0],
-[22,2,"Direct proportion","y = kx, and also kx², kx³, k√x","y ∝ x². When x = 2, y = 12. Find y when x = 3.","27",0],
-[23,2,"Inverse proportion","y = k/x, and also k/x², k/x³, k/√x","y ∝ 1/x. When x = 2, y = 6. Find y when x = 4.","3",0],
-[24,2,"Composite and inverse functions","fg(x) = f(g(x)). For the inverse, set y = f(x) and make x the subject.","f(x) = 2x + 1. Find f⁻¹(x).","(x − 1)/2",0],
-[25,3,"Gradient","m = (y₂ − y₁) ÷ (x₂ − x₁)","Find the gradient of the line through (1, 2) and (3, 8).","3",0],
-[26,3,"Equation of a straight line","y = mx + c, where c is the y-intercept","Equation of the line through (0, −1) with gradient 2?","y = 2x − 1",0],
-[27,3,"Midpoint","( (x₁ + x₂)/2 , (y₁ + y₂)/2 )","Find the midpoint of (2, 3) and (6, 9).","(4, 6)",0],
-[28,3,"Length of a line segment","√[(x₂ − x₁)² + (y₂ − y₁)²]","Find the distance from (0, 0) to (3, 4).","5",1],
-[29,3,"Parallel and perpendicular","Parallel: m₁ = m₂&nbsp;&nbsp; Perpendicular: m₁ × m₂ = −1","Gradient of any line perpendicular to y = 2x + 1?","−1/2",1],
-[30,4,"Sum of interior angles","(n − 2) × 180°","Sum of the interior angles of an octagon?","1080°",0],
-[31,4,"Exterior angles","They sum to 360°, so each one of a regular polygon = 360° ÷ n","Each exterior angle of a regular decagon?","36°",0],
-[32,4,"Angles in parallel lines","Corresponding equal, alternate equal, co-interior supplementary","Two co-interior angles add up to what?","180°",0],
-[33,5,"Arc length","(θ ÷ 360) × 2πr","r = 6 and θ = 60°. Arc length in terms of π?","2π",1],
-[34,5,"Sector area","(θ ÷ 360) × πr²","r = 6 and θ = 60°. Sector area in terms of π?","6π",1],
-[35,6,"Angle in a semicircle","The angle in a semicircle is 90°","A triangle has the diameter as one side. The angle opposite it?","90°",0],
-[36,6,"Angle at the centre","Angle at the centre = 2 × angle at the circumference","The angle at the circumference is 40°. Angle at the centre?","80°",0],
-[37,6,"Angles in the same segment","Angles in the same segment are equal","Two angles stand on the same arc. What is true of them?","They are equal",0],
-[38,6,"Cyclic quadrilateral","Opposite angles of a cyclic quadrilateral add to 180°","One angle is 110°. Find the opposite angle.","70°",0],
-[39,6,"Alternate segment theorem","The angle between a tangent and a chord equals the angle in the alternate segment","The tangent–chord angle is 55°. Angle in the alternate segment?","55°",1],
-[40,6,"Tangent and radius","A tangent is perpendicular to the radius at the point of contact","Angle between tangent and radius at the point of contact?","90°",0],
-[41,6,"Two tangents from a point","Two tangents drawn from an external point are equal in length","From P, PA = 8. Find PB, the other tangent.","8",0],
-[42,6,"Perpendicular to a chord","The perpendicular from the centre bisects the chord","A chord is 10 long. Distance from the foot of the perpendicular to one end?","5",0],
-[43,6,"Equal chords","Equal chords are equidistant from the centre","Two chords are equal in length. What follows?","They are the same distance from the centre",0],
-[44,7,"Ratios in similar shapes","Length ratio k → area ratio k² → volume ratio k³","Two similar solids have lengths in ratio 2 : 3. Volume ratio?","8 : 27",1],
-[45,7,"Similar triangles","Equal angles, and corresponding sides in the same proportion","How many pairs of equal angles prove two triangles similar?","Two",0],
-[46,8,"Pythagoras' theorem","a² + b² = c², where c is the hypotenuse","Legs of 5 and 12. Find the hypotenuse.","13",1],
-[47,8,"The three trig ratios","sin = opp/hyp&nbsp;&nbsp; cos = adj/hyp&nbsp;&nbsp; tan = opp/adj","Opposite 3, hypotenuse 5. Find sin θ.","3/5",0],
-[48,8,"Exact values (I)","sin 30° = ½&nbsp;&nbsp; cos 60° = ½&nbsp;&nbsp; tan 45° = 1","Write down sin 30° and tan 45° without a calculator.","½ and 1",1],
-[49,8,"Exact values (II)","sin 60° = cos 30° = √3/2&nbsp;&nbsp; tan 60° = √3","Give the exact value of cos 30°.","√3/2",1],
-[50,8,"Exact values (III)","sin 45° = cos 45° = √2/2&nbsp;&nbsp; tan 30° = √3/3","Give the exact value of sin 45°.","√2/2",1],
-[51,8,"Choosing sine or cosine rule","Three sides, or two sides and the included angle → cosine rule. Otherwise sine rule.","Three sides known and you need an angle. Which rule?","The cosine rule",0],
-[52,8,"The obtuse case","sin x = sin (180° − x), so there may be two answers","sin x = sin 40°. Other solution between 0° and 180°?","140°",0],
-[53,8,"Bearings","Measured clockwise from north, always written with three figures","What is the bearing of due west?","270°",0],
-[54,8,"Angles in 3D","Project the sloping line onto the base, then use right-angled triangles","Finding the angle between a line and a plane — first step?","Project the line onto the base and draw that projection",0],
-[55,9,"Magnitude of a vector","|v| = √(x² + y²)","Find the magnitude of the column vector (6, 8).","10",1],
-[56,9,"Translation and reflection","Translation: give the column vector. Reflection: give the mirror line.","To describe a reflection fully, what must you state?","The equation of the mirror line",0],
-[57,9,"Describing a rotation","Centre, angle and direction — all three are needed","Which three pieces of information describe a rotation?","Centre, angle, direction",1],
-[58,9,"Describing an enlargement","Centre and scale factor k, where k may be negative or fractional","If k = −2, on which side of the centre is the image?","The opposite side, and twice as large",0],
-[59,10,"Mean from a frequency table","Mean = Σfx ÷ Σf, using midpoints for grouped data","Σfx = 120 and Σf = 8. Find the mean.","15",0],
-[60,10,"Frequency density","Frequency density = frequency ÷ class width","Frequency 24 and class width 4. Find the frequency density.","6",2],
-[61,10,"Reading a histogram","The <b>area</b> of a bar is the frequency, not its height","Density 5 and class width 3. Find the frequency.","15",2],
-[62,10,"Quartiles from cumulative frequency","LQ at n/4, median at n/2, UQ at 3n/4","n = 40. Which value on the vertical axis gives the UQ?","30",0],
-[63,10,"Interquartile range","IQR = UQ − LQ","UQ = 18 and LQ = 11. Find the IQR.","7",0],
-[64,10,"Line of best fit","It must pass through the mean point (x̄, ȳ)","Which point must a line of best fit pass through?","The mean point (x̄, ȳ)",0],
-[65,11,"Complementary events","P(not A) = 1 − P(A)","P(rain) = 0.3. Find P(no rain).","0.7",0],
-[66,11,"Mutually exclusive events","P(A or B) = P(A) + P(B)","Probability of rolling a 1 or a 2 on a fair dice?","1/3",0],
-[67,11,"Independent events","P(A and B) = P(A) × P(B)","Probability of two heads in two coin tosses?","1/4",0],
-[68,11,"Tree diagrams","Multiply along branches, add between them","For \"exactly one red\", which paths do you add?","Red-then-white plus white-then-red",1],
-[69,11,"Without replacement","The second denominator drops by 1, and the numerator changes too","5 balls, 3 red. P(two reds, without replacement)?","3/5 × 2/4 = 3/10",1],
-[70,12,"Set notation (I)","∪ union&nbsp; ∩ intersection&nbsp; A′ complement&nbsp; 𝓔 universal&nbsp; ∅ empty","Write \"neither A nor B happens\" in set notation.","(A∪B)′ or A′∩B′",0],
-[71,12,"Set notation (II)","∈ is a member&nbsp; ∉ is not&nbsp; ⊆ subset&nbsp; ⊈ not a subset&nbsp; n(A) number of elements","Are proper subsets still examined at Extended?","No — they were removed from the syllabus",0],
-[72,12,"Elements in a union","n(A∪B) = n(A) + n(B) − n(A∩B)","n(A) = 7, n(B) = 5, n(A∩B) = 2. Find n(A∪B).","10",0],
-[73,13,"Rounding conventions","Unless told otherwise: 3 significant figures, angles to 1 decimal place","Your working gives 12.3456. What do you write?","12.3",0],
-[74,13,"Rounding during working","Never round in the middle — keep full accuracy until the final answer","What happens if you use 3.14 instead of the full value of π?","The final answer drifts and accuracy marks are lost",0],
-[75,13,"Constructions","Leave your arcs showing — rubbing them out loses the mark","Which construction must you do with compasses?","A triangle given three sides (bisectors are not required)",1]
+[1, 0, "Percentage change", "Percentage change = (change ÷ original) × 100", "40 increases to 50. Find the percentage increase.", "25%", 0, 0],
+[2, 0, "Reverse percentage", "original = new ÷ (1 ± r/100)", "After a 20% increase an item costs £60. What was the original price?", "£50", 1, 0],
+[3, 0, "Simple interest", "I = Prt ÷ 100", "£400 for 3 years at 5% per year. How much interest?", "£60", 0, 0],
+[4, 0, "Compound interest", "V = P(1 + r/100)<sup>n</sup>", "£200 for 2 years at 10% per year. Total value?", "£242", 1, 0],
+[5, 0, "Exponential decay", "Same formula as compound interest, with r negative", "800 decreases by 50% each year. Value after 3 years?", "100", 0, 0],
+[6, 0, "Speed and density", "speed = distance ÷ time&nbsp;&nbsp; density = mass ÷ volume", "Mass 12 g, volume 5 cm³. Find the density.", "2.4 g/cm³", 0, 0],
+[7, 0, "Standard form", "a × 10<sup>n</sup>, where 1 ≤ a &lt; 10", "Write 0.00034 in standard form.", "3.4 × 10⁻⁴", 0, 0],
+[8, 0, "Bounds of a measurement", "A value given to the nearest d lies within ± d/2", "A length is 12 cm to the nearest cm. Lower bound?", "11.5 cm", 0, 0],
+[9, 0, "Bounds in calculations", "+ and × agree (max with max). − and ÷ swap (max with min).", "a = 8 ± 0.5 and b = 2 ± 0.5. Upper bound of a − b?", "7 (= 8.5 − 1.5)", 1, 0],
+[10, 0, "Squares, cubes and roots", "Recall squares to 15², cubes of 1–5 and 10, and their roots", "Write down 13² and the cube root of 125.", "169 and 5", 1, 0],
+[76, 0, "Recurring decimals", "Let x = the decimal, multiply by 10<sup>n</sup> (n = digits in the repeat), then subtract", "Write 0.444… as a fraction.", "4/9", 1, 0],
+[77, 0, "Sharing in a ratio", "Add the parts, divide the total by that sum, then multiply by each part", "Share £60 in the ratio 2 : 3.", "£24 and £36", 0, 0],
+[78, 0, "HCF and LCM", "Write each as a product of primes. HCF: shared primes, lowest powers. LCM: all primes, highest powers.", "Find the HCF and the LCM of 12 and 18.", "6 and 36", 0, 0],
+[11, 1, "Index laws", "a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup>&nbsp;&nbsp; a<sup>m</sup>÷a<sup>n</sup> = a<sup>m−n</sup>&nbsp;&nbsp; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>", "Simplify x⁵ ÷ x² × x", "x⁴", 0, 0],
+[12, 1, "Zero and negative indices", "a<sup>0</sup> = 1&nbsp;&nbsp; a<sup>−n</sup> = 1 ÷ a<sup>n</sup>", "Evaluate 2⁻³", "1/8", 0, 0],
+[13, 1, "Fractional indices", "a<sup>1/n</sup> = <sup>n</sup>√a&nbsp;&nbsp; a<sup>m/n</sup> = (<sup>n</sup>√a)<sup>m</sup>", "Evaluate 8<sup>2/3</sup>", "4", 1, 0],
+[14, 1, "Multiplying and dividing surds", "√a × √b = √(ab)&nbsp;&nbsp; √a ÷ √b = √(a/b)", "Simplify √8 × √2", "4", 0, 0],
+[15, 1, "Rationalising the denominator", "Multiply top and bottom by √a, or by the conjugate", "Write 6/√3 in its simplest form.", "2√3", 1, 0],
+[79, 1, "Simplifying surds", "√(a²b) = a√b — take out the largest square factor", "Simplify √20", "2√5", 0, 0],
+[80, 1, "Index equations", "Write both sides as powers of the same base, then equate the indices", "Solve 5<sup>x+1</sup> = 25<sup>x</sup>", "x = 1", 1, 0],
+[16, 2, "Difference of two squares", "a² − b² = (a + b)(a − b)", "Factorise x² − 49", "(x + 7)(x − 7)", 0, 0],
+[17, 2, "Completing the square", "x² + bx + c = (x + b/2)² − (b/2)² + c", "Write x² + 6x + 1 in completed-square form.", "(x + 3)² − 8", 0, 0],
+[18, 2, "The discriminant", "b² − 4ac &gt; 0 two roots, = 0 one root, &lt; 0 no real roots", "How many real roots has x² + 4x + 4 = 0?", "One, since b² − 4ac = 0", 1, 0],
+[19, 2, "Linear sequence", "n<sup>th</sup> term = a + (n − 1)d", "Find the n<sup>th</sup> term of 5, 8, 11, …", "3n + 2", 0, 0],
+[20, 2, "Quadratic sequence", "Second difference = 2a, where a is the coefficient of n²", "A quadratic sequence has second difference 6. Find a.", "3", 0, 0],
+[21, 2, "Exponential sequence", "n<sup>th</sup> term = a·r<sup>n−1</sup>", "Find the n<sup>th</sup> term of 3, 6, 12, …", "3 × 2<sup>n−1</sup>", 0, 0],
+[22, 2, "Direct proportion", "y = kx, and also kx², kx³, k√x", "y ∝ x². When x = 2, y = 12. Find y when x = 3.", "27", 0, 0],
+[23, 2, "Inverse proportion", "y = k/x, and also k/x², k/x³, k/√x", "y ∝ 1/x. When x = 2, y = 6. Find y when x = 4.", "3", 0, 0],
+[24, 2, "Composite and inverse functions", "fg(x) = f(g(x)). For the inverse, set y = f(x) and make x the subject.", "f(x) = 2x + 1. Find f⁻¹(x).", "(x − 1)/2", 0, 0],
+[81, 2, "Perfect squares", "a² + 2ab + b² = (a + b)²", "Factorise x² + 10x + 25", "(x + 5)²", 0, 0],
+[82, 2, "Factorising ax² + bx + c", "Find two numbers that multiply to ac and add to b, then split the middle term", "Factorise 2x² + 7x + 3", "(2x + 1)(x + 3)", 1, 0],
+[83, 2, "Changing the subject (twice)", "Collect every term with the subject on one side, then factorise it out", "Make x the subject of ax = b + cx", "x = b/(a − c)", 0, 0],
+[84, 2, "Solving inequalities", "Multiplying or dividing by a negative number reverses the inequality sign", "Solve −2x &lt; 6", "x &gt; −3", 1, 0],
+[85, 2, "Drawing inequalities", "Number line: open circle for &lt; &gt;, closed for ≤ ≥. Graph: broken line for &lt; &gt;, solid for ≤ ≥. Shade the region you do NOT want.", "Which kind of line do you draw for y &lt; 2x + 1?", "A broken (dashed) line", 0, 0],
+[86, 2, "Cubic sequence", "Third difference is constant = 6a, where a is the coefficient of n³", "Find the n<sup>th</sup> term of 2, 9, 28, 65, …", "n³ + 1", 0, 0],
+[123, 2, "Quadratic formula", "ax² + bx + c = 0 → x = (−b ± √(b² − 4ac)) ÷ 2a", "Solve x² − 2x − 1 = 0. Leave your answer in surd form.", "1 ± √2", 1, 1],
+[87, 3, "Turning point from completed square", "y = (x + p)² + q has its turning point at (−p, q)", "Turning point of y = (x − 3)² + 2?", "(3, 2)", 2, 0],
+[88, 3, "Line of symmetry of a parabola", "x = −b ÷ 2a, which is halfway between the roots", "Line of symmetry of y = x² − 6x + 5?", "x = 3", 2, 0],
+[89, 3, "Parabola from its roots", "Roots p and q → y = a(x − p)(x − q). Use one more point to find a.", "A parabola crosses the x-axis at 1 and 4, and the y-axis at 4. Its equation?", "y = (x − 1)(x − 4)", 2, 0],
+[90, 3, "Where a curve crosses the axes", "Put x = 0 for the y-intercept. Put y = 0 and solve for the roots.", "Where does y = (x − 2)(x + 5) cross the y-axis?", "(0, −10)", 1, 0],
+[91, 3, "Shape of a parabola", "a &gt; 0: U-shape with a minimum. a &lt; 0: ∩-shape with a maximum.", "Does y = 3 − x² have a maximum or a minimum?", "A maximum", 1, 0],
+[92, 3, "Solving equations from a graph", "To solve f(x) = k, draw the line y = k and read off the x-values where it meets the curve", "To solve x² − 3 = 2 using the graph of y = x² − 3, which line do you draw?", "y = 2", 2, 0],
+[93, 3, "Asymptotes", "y = a/x + b: asymptotes x = 0 and y = b. y = ar<sup>x</sup> + b: asymptote y = b.", "Horizontal asymptote of y = 3/x + 2?", "y = 2", 0, 0],
+[94, 3, "Distance–time and speed–time graphs", "Distance–time gradient = speed. Speed–time gradient = acceleration, and the area under it = distance.", "Speed rises steadily from 0 to 10 m/s in 5 s. Distance travelled?", "25 m", 1, 0],
+[95, 3, "Differentiating axⁿ", "y = ax<sup>n</sup> → dy/dx = anx<sup>n−1</sup>. A constant differentiates to 0.", "Differentiate y = 4x³ − 5x + 7", "12x² − 5", 2, 0],
+[96, 3, "Gradient of a curve at a point", "Substitute the x-value into dy/dx (or draw a tangent and find its gradient)", "Gradient of y = x² at x = 3?", "6", 0, 0],
+[97, 3, "Stationary (turning) points", "Solve dy/dx = 0 for x, then substitute back into y", "x-coordinate of the turning point of y = x² − 8x + 1?", "x = 4", 1, 0],
+[98, 3, "Maximum or minimum", "d²y/dx² &gt; 0 → minimum. d²y/dx² &lt; 0 → maximum.", "At a turning point d²y/dx² = −6. Maximum or minimum?", "Maximum", 0, 0],
+[99, 3, "Domain and range", "Domain = the x-values allowed in. Range = the y-values that come out.", "f(x) = 1/x. Which value of x is not in the domain?", "x = 0", 0, 0],
+[25, 4, "Gradient", "m = (y₂ − y₁) ÷ (x₂ − x₁)", "Find the gradient of the line through (1, 2) and (3, 8).", "3", 0, 0],
+[26, 4, "Equation of a straight line", "y = mx + c, where c is the y-intercept", "Equation of the line through (0, −1) with gradient 2?", "y = 2x − 1", 0, 0],
+[27, 4, "Midpoint", "( (x₁ + x₂)/2 , (y₁ + y₂)/2 )", "Find the midpoint of (2, 3) and (6, 9).", "(4, 6)", 0, 0],
+[28, 4, "Length of a line segment", "√[(x₂ − x₁)² + (y₂ − y₁)²]", "Find the distance from (0, 0) to (3, 4).", "5", 1, 0],
+[29, 4, "Parallel and perpendicular", "Parallel: m₁ = m₂&nbsp;&nbsp; Perpendicular: m₁ × m₂ = −1", "Gradient of any line perpendicular to y = 2x + 1?", "−1/2", 1, 0],
+[100, 4, "Gradient of ax + by = c", "Rearrange to y = mx + c first. The gradient is −a ÷ b.", "Gradient of the line 2x + 4y = 7?", "−1/2", 1, 0],
+[101, 4, "Perpendicular bisector", "It passes through the midpoint, with gradient −1/m", "Gradient of the perpendicular bisector of (0, 0) and (2, 4)?", "−1/2", 0, 0],
+[30, 5, "Sum of interior angles", "(n − 2) × 180°", "Sum of the interior angles of an octagon?", "1080°", 0, 0],
+[31, 5, "Exterior angles", "They sum to 360°, so each one of a regular polygon = 360° ÷ n", "Each exterior angle of a regular decagon?", "36°", 0, 0],
+[32, 5, "Angles in parallel lines", "Corresponding equal, alternate equal, co-interior supplementary", "Two co-interior angles add up to what?", "180°", 0, 0],
+[102, 5, "Basic angle facts", "At a point 360°. On a straight line 180°. Vertically opposite angles equal. Triangle 180°, quadrilateral 360°.", "Three angles of a quadrilateral are 90°, 80° and 100°. The fourth?", "90°", 0, 0],
+[103, 5, "Interior and exterior angles", "Interior + exterior = 180° at every vertex", "Each interior angle of a regular hexagon?", "120°", 0, 0],
+[104, 5, "Back bearings", "Bearing of A from B = bearing of B from A ± 180°", "The bearing of B from A is 025°. Bearing of A from B?", "205°", 1, 0],
+[35, 6, "Angle in a semicircle", "The angle in a semicircle is 90°", "A triangle has the diameter as one side. The angle opposite it?", "90°", 0, 0],
+[36, 6, "Angle at the centre", "Angle at the centre = 2 × angle at the circumference", "The angle at the circumference is 40°. Angle at the centre?", "80°", 0, 0],
+[37, 6, "Angles in the same segment", "Angles in the same segment are equal", "Two angles stand on the same arc. What is true of them?", "They are equal", 0, 0],
+[38, 6, "Cyclic quadrilateral", "Opposite angles of a cyclic quadrilateral add to 180°", "One angle is 110°. Find the opposite angle.", "70°", 0, 0],
+[39, 6, "Alternate segment theorem", "The angle between a tangent and a chord equals the angle in the alternate segment", "The tangent–chord angle is 55°. Angle in the alternate segment?", "55°", 1, 0],
+[40, 6, "Tangent and radius", "A tangent is perpendicular to the radius at the point of contact", "Angle between tangent and radius at the point of contact?", "90°", 0, 0],
+[41, 6, "Two tangents from a point", "Two tangents drawn from an external point are equal in length", "From P, PA = 8. Find PB, the other tangent.", "8", 0, 0],
+[42, 6, "Perpendicular to a chord", "The perpendicular from the centre bisects the chord", "A chord is 10 long. Distance from the foot of the perpendicular to one end?", "5", 0, 0],
+[43, 6, "Equal chords", "Equal chords are equidistant from the centre", "Two chords are equal in length. What follows?", "They are the same distance from the centre", 0, 0],
+[44, 7, "Ratios in similar shapes", "Length ratio k → area ratio k² → volume ratio k³", "Two similar solids have lengths in ratio 2 : 3. Volume ratio?", "8 : 27", 1, 0],
+[45, 7, "Similar triangles", "Equal angles, and corresponding sides in the same proportion", "How many pairs of equal angles prove two triangles similar?", "Two", 0, 0],
+[33, 8, "Arc length", "(θ ÷ 360) × 2πr", "r = 6 and θ = 60°. Arc length in terms of π?", "2π", 1, 0],
+[34, 8, "Sector area", "(θ ÷ 360) × πr²", "r = 6 and θ = 60°. Sector area in terms of π?", "6π", 1, 0],
+[105, 8, "Rectangle and parallelogram", "Rectangle A = lw. Parallelogram A = bh, using the perpendicular height.", "Parallelogram: base 8 cm, perpendicular height 5 cm. Area?", "40 cm²", 0, 0],
+[106, 8, "Trapezium", "A = ½(a + b)h, where a and b are the parallel sides", "Parallel sides 6 and 10, height 4. Area?", "32", 1, 0],
+[107, 8, "Cuboid", "V = lwh. Surface area = 2(lw + lh + wh).", "Surface area of a 2 × 3 × 4 cuboid?", "52", 0, 0],
+[108, 8, "Area units", "1 m² = 10 000 cm². 1 cm² = 100 mm². Square the length factor.", "Write 3 m² in cm².", "30 000 cm²", 1, 0],
+[109, 8, "Volume and capacity units", "1 litre = 1000 cm³. 1 m³ = 1000 litres. 1 cm³ = 1 ml.", "Write 2.5 litres in cm³.", "2500 cm³", 1, 0],
+[110, 8, "Slant height of a cone", "l² = r² + h² (Pythagoras on the cone's cross-section)", "Cone: radius 3, height 4. Slant height?", "5", 1, 0],
+[111, 8, "Hemisphere and frustum", "Solid hemisphere surface = 2πr² + πr² = 3πr². Frustum = large cone − small cone.", "Total surface area of a solid hemisphere of radius 2, in terms of π?", "12π", 1, 0],
+[112, 8, "Major arc and sector", "Use (360° − θ) for the major arc or major sector", "The minor sector angle is 90° and r = 2. Major sector area in terms of π?", "3π", 0, 0],
+[113, 8, "Area of a triangle", "A = ½bh", "Base 10, height 6. Area?", "30", 0, 1],
+[114, 8, "Circle", "A = πr²&nbsp;&nbsp; C = 2πr", "r = 5. Circumference in terms of π?", "10π", 0, 1],
+[115, 8, "Curved surface of a cylinder", "A = 2πrh", "r = 3, h = 5. Curved surface area in terms of π?", "30π", 0, 1],
+[116, 8, "Curved surface of a cone", "A = πrl, where l is the slant height", "r = 3, slant height 5. Curved surface area in terms of π?", "15π", 0, 1],
+[117, 8, "Surface area of a sphere", "A = 4πr²", "r = 3. Surface area in terms of π?", "36π", 0, 1],
+[118, 8, "Volume of a prism", "V = Al, where A is the cross-section area", "Cross-section 12 cm², length 10 cm. Volume?", "120 cm³", 0, 1],
+[119, 8, "Volume of a pyramid", "V = ⅓Ah", "Base area 18, height 5. Volume?", "30", 0, 1],
+[120, 8, "Volume of a cylinder", "V = πr²h", "r = 2, h = 5. Volume in terms of π?", "20π", 0, 1],
+[121, 8, "Volume of a cone", "V = ⅓πr²h", "r = 3, h = 4. Volume in terms of π?", "12π", 0, 1],
+[122, 8, "Volume of a sphere", "V = ⁴⁄₃πr³", "r = 3. Volume in terms of π?", "36π", 0, 1],
+[46, 9, "Pythagoras' theorem", "a² + b² = c², where c is the hypotenuse", "Legs of 5 and 12. Find the hypotenuse.", "13", 1, 0],
+[47, 9, "The three trig ratios", "sin = opp/hyp&nbsp;&nbsp; cos = adj/hyp&nbsp;&nbsp; tan = opp/adj", "Opposite 3, hypotenuse 5. Find sin θ.", "3/5", 0, 0],
+[48, 9, "Exact values (I)", "sin 30° = ½&nbsp;&nbsp; cos 60° = ½&nbsp;&nbsp; tan 45° = 1", "Write down sin 30° and tan 45° without a calculator.", "½ and 1", 1, 0],
+[49, 9, "Exact values (II)", "sin 60° = cos 30° = √3/2&nbsp;&nbsp; tan 60° = √3", "Give the exact value of cos 30°.", "√3/2", 1, 0],
+[50, 9, "Exact values (III)", "sin 45° = cos 45° = √2/2&nbsp;&nbsp; tan 30° = √3/3", "Give the exact value of sin 45°.", "√2/2", 1, 0],
+[51, 9, "Choosing sine or cosine rule", "Three sides, or two sides and the included angle → cosine rule. Otherwise sine rule.", "Three sides known and you need an angle. Which rule?", "The cosine rule", 0, 0],
+[52, 9, "The obtuse case", "sin x = sin (180° − x), so there may be two answers", "sin x = sin 40°. Other solution between 0° and 180°?", "140°", 0, 0],
+[53, 9, "Bearings", "Measured clockwise from north, always written with three figures", "What is the bearing of due west?", "270°", 0, 0],
+[54, 9, "Angles in 3D", "Project the sloping line onto the base, then use right-angled triangles", "Finding the angle between a line and a plane — first step?", "Project the line onto the base and draw that projection", 0, 0],
+[124, 9, "Sine rule", "a/sin A = b/sin B = c/sin C", "a = 10, A = 30°, B = 90°. Find b.", "20", 0, 1],
+[125, 9, "Cosine rule", "a² = b² + c² − 2bc cos A", "b = 3, c = 8, A = 60°. Find a.", "7", 1, 1],
+[126, 9, "Area of any triangle", "Area = ½ab sin C", "a = 6, b = 10, C = 30°. Area?", "15", 0, 1],
+[127, 9, "Cosine rule for an angle", "cos A = (b² + c² − a²) ÷ 2bc — this form is NOT printed", "Sides 5, 7 and 8. The angle opposite the 7?", "60°", 1, 0],
+[128, 9, "Exact values (IV)", "sin 0° = 0&nbsp; cos 0° = 1&nbsp; sin 90° = 1&nbsp; cos 90° = 0&nbsp; tan 0° = 0", "Work out sin 90° + cos 0°", "2", 0, 0],
+[129, 9, "Trig graphs", "sin and cos repeat every 360° and stay between −1 and 1. tan repeats every 180°, asymptotes at 90° and 270°.", "Where are the asymptotes of y = tan x for 0° ≤ x ≤ 360°?", "90° and 270°", 0, 0],
+[130, 9, "Solving trig equations", "sin x = k: x and 180° − x. cos x = k: x and 360° − x. tan x = k: x and x + 180°.", "Solve cos x = ½ for 0° ≤ x ≤ 360°.", "60° and 300°", 1, 0],
+[131, 9, "Elevation and depression", "Both are measured from the horizontal. Elevation from A to B = depression from B to A.", "From a boat, the angle of elevation of a cliff top is 30°. Angle of depression of the boat from the top?", "30°", 0, 0],
+[132, 9, "Shortest distance to a line", "The shortest distance from a point to a line is the perpendicular distance", "What is the shortest distance from a point to a line?", "The perpendicular distance", 0, 0],
+[55, 10, "Magnitude of a vector", "|v| = √(x² + y²)", "Find the magnitude of the column vector (6, 8).", "10", 1, 0],
+[56, 10, "Translation and reflection", "Translation: give the column vector. Reflection: give the mirror line.", "To describe a reflection fully, what must you state?", "The equation of the mirror line", 0, 0],
+[57, 10, "Describing a rotation", "Centre, angle and direction — all three are needed", "Which three pieces of information describe a rotation?", "Centre, angle, direction", 1, 0],
+[58, 10, "Describing an enlargement", "Centre and scale factor k, where k may be negative or fractional", "If k = −2, on which side of the centre is the image?", "The opposite side, and twice as large", 0, 0],
+[133, 10, "Vector paths", "AB = AO + OB = b − a, where a and b are position vectors", "OA = a and OB = b. Write AB in terms of a and b.", "b − a", 1, 0],
+[134, 10, "Parallel and collinear vectors", "Parallel if one is a multiple of the other. Collinear if parallel AND they share a point.", "(2, 6) = k × (1, 3). Find k.", "2", 0, 0],
+[135, 10, "Adding and scaling vectors", "Add, subtract or multiply each component separately", "Work out 2(3, −1) + (1, 4).", "(7, 2)", 0, 0],
+[65, 11, "Complementary events", "P(not A) = 1 − P(A)", "P(rain) = 0.3. Find P(no rain).", "0.7", 0, 0],
+[66, 11, "Mutually exclusive events", "P(A or B) = P(A) + P(B)", "Probability of rolling a 1 or a 2 on a fair dice?", "1/3", 0, 0],
+[67, 11, "Independent events", "P(A and B) = P(A) × P(B)", "Probability of two heads in two coin tosses?", "1/4", 0, 0],
+[68, 11, "Tree diagrams", "Multiply along branches, add between them", "For \"exactly one red\", which paths do you add?", "Red-then-white plus white-then-red", 1, 0],
+[69, 11, "Without replacement", "The second denominator drops by 1, and the numerator changes too", "5 balls, 3 red. P(two reds, without replacement)?", "3/5 × 2/4 = 3/10", 1, 0],
+[136, 11, "Relative frequency", "Relative frequency = number of successes ÷ number of trials", "A coin lands heads 30 times in 50 throws. Relative frequency of heads?", "0.6", 0, 0],
+[137, 11, "Expected frequency", "Expected frequency = number of trials × probability", "P(six) = 1/6. Expected number of sixes in 60 rolls?", "10", 0, 0],
+[138, 11, "Conditional probability", "Restrict to the group you are told about, then count inside it. No formula needed.", "20 students: 12 play sport, and 3 of those also play music. A sport player is chosen. P(also plays music)?", "1/4", 1, 0],
+[59, 12, "Mean from a frequency table", "Mean = Σfx ÷ Σf, using midpoints for grouped data", "Σfx = 120 and Σf = 8. Find the mean.", "15", 0, 0],
+[60, 12, "Frequency density", "Frequency density = frequency ÷ class width", "Frequency 24 and class width 4. Find the frequency density.", "6", 2, 0],
+[61, 12, "Reading a histogram", "The <b>area</b> of a bar is the frequency, not its height", "Density 5 and class width 3. Find the frequency.", "15", 2, 0],
+[62, 12, "Quartiles from cumulative frequency", "LQ at n/4, median at n/2, UQ at 3n/4", "n = 40. Which value on the vertical axis gives the UQ?", "30", 0, 0],
+[63, 12, "Interquartile range", "IQR = UQ − LQ", "UQ = 18 and LQ = 11. Find the IQR.", "7", 0, 0],
+[64, 12, "Line of best fit", "It must pass through the mean point (x̄, ȳ)", "Which point must a line of best fit pass through?", "The mean point (x̄, ȳ)", 0, 0],
+[139, 12, "Median and range", "Median = the (n + 1)/2-th value of the ordered list. Range = largest − smallest.", "Find the median of 3, 9, 4, 7, 1.", "4", 0, 0],
+[140, 12, "Pie chart angles", "Angle = (frequency ÷ total) × 360°", "15 out of 60 people chose red. Pie chart angle for red?", "90°", 0, 0],
+[141, 12, "Percentiles from cumulative frequency", "The p<sup>th</sup> percentile is read at p% of n on the vertical axis", "n = 200. Where on the vertical axis do you read the 90<sup>th</sup> percentile?", "180", 0, 0],
+[70, 13, "Set notation (I)", "∪ union&nbsp; ∩ intersection&nbsp; A′ complement&nbsp; 𝓔 universal&nbsp; ∅ empty", "Write \"neither A nor B happens\" in set notation.", "(A∪B)′ or A′∩B′", 0, 0],
+[71, 13, "Set notation (II)", "∈ is a member&nbsp; ∉ is not&nbsp; ⊆ subset&nbsp; ⊈ not a subset&nbsp; n(A) number of elements", "Are proper subsets still examined at Extended?", "No — they were removed from the syllabus", 0, 0],
+[72, 13, "Elements in a union", "n(A∪B) = n(A) + n(B) − n(A∩B)", "n(A) = 7, n(B) = 5, n(A∩B) = 2. Find n(A∪B).", "10", 0, 0],
+[73, 14, "Rounding conventions", "Unless told otherwise: 3 significant figures, angles to 1 decimal place", "Your working gives 12.3456. What do you write?", "12.3", 0, 0],
+[74, 14, "Rounding during working", "Never round in the middle — keep full accuracy until the final answer", "What happens if you use 3.14 instead of the full value of π?", "The final answer drifts and accuracy marks are lost", 0, 0],
+[75, 14, "Constructions", "Leave your arcs showing — rubbing them out loses the mark", "Which construction must you do with compasses?", "A triangle given three sides (bisectors are not required)", 1, 0],
+[142, 14, "Exact answers", "\"Exact\" means leave it in terms of π or in surd form — do not round", "A question asks for the exact area. The area is 6π. Do you write 18.8?", "No — write 6π", 0, 0],
+[143, 14, "Mixed forms", "Never give an answer as a mix of fractions and decimals; simplest form unless told otherwise", "Your final answer is 2.5/10. Is that acceptable?", "No — write 1/4 or 0.25", 0, 0]
 ];
 
 /* ---------- STATE ---------- */
@@ -215,7 +282,11 @@ const KEY="igcse0580.recall.v1";
 const IVL=[0,1,3,7,14];               // days for boxes 1..5
 let S=load();
 function load(){
-  try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.c)return r}catch(e){}
+  try{const r=JSON.parse(localStorage.getItem(KEY));
+    if(r&&r.c){ /* older saves only know the first 75 cards: add any new ones as fresh cards */
+      D.forEach(d=>{if(!r.c[d[0]])r.c[d[0]]={b:1,due:0,seen:0,miss:0}});
+      return r;}
+  }catch(e){}
   const c={};D.forEach(d=>c[d[0]]={b:1,due:0,seen:0,miss:0});
   return {c:c,mode:"both",done:0};
 }
@@ -238,14 +309,14 @@ function setTitle(t,s){
 /* ---------- HOME ---------- */
 function home(){
   stack=[];
-  setTitle("IGCSE 0580 Extended","Formulas the exam does not give you");
+  setTitle("IGCSE 0580 Extended","Every formula — GIVEN ones are printed on page 2");
   render(el=>{
     const n=due().length, mastered=D.filter(d=>S.c[d[0]].b===5).length;
     el.innerHTML=`
       <div class="hero">
         <div class="big">${n}</div>
         <div class="lab">${n===1?"card":"cards"} due for review today</div>
-        <div class="sub">${mastered} of 75 mastered · work every question out on paper, no calculator</div>
+        <div class="sub">${mastered} of ${D.length} mastered · work every question out on paper, no calculator</div>
       </div>
       <div class="seglab">How to be tested</div>
       <div class="seg" id="seg">
@@ -256,7 +327,7 @@ function home(){
       <button class="btn" id="rev"><b>Review${n?" ("+n+")":""}</b><span>Spaced repetition, 20 cards at a time — the main way to use this</span></button>
       <button class="btn" id="top"><b>Practise a topic</b><span>Work through one section at a time</span></button>
       <button class="btn" id="spt"><b>Spot check</b><span>10 random cards, scored — hand the phone over</span></button>
-      <button class="btn" id="brw"><b>Browse all 75</b><span>Read-only reference, same numbering as the paper sheet</span></button>
+      <button class="btn" id="brw"><b>Browse all ${D.length}</b><span>Read-only reference, same numbering as the paper sheet</span></button>
       <button class="btn" id="sts"><b>Progress</b><span>See what is still weak</span></button>`;
     [...el.querySelectorAll("#seg button")].forEach(b=>{
       if(b.dataset.d===(S.mode||"both"))b.classList.add("on");
@@ -298,9 +369,9 @@ function norm(x){
     .replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207a\u207b]/g,c=>SUP[c])
     .replace(/sqrt|root/g,"\u221a").replace(/pi(?![a-z])/g,"\u03c0")
     .replace(/[\u00d7\u22c5]/g,"*").replace(/[\u00f7]/g,"/")
-    .replace(/[\u2212\u2013\u2014]/g,"-")
-    .replace(/(\d)\s*[x*]\s*(\d)/g,"$1*$2")
+    .replace(/[\u2212\u2013\u2014]/g,"-").replace(/\+\/?-/g,"\u00b1")
     .replace(/\^/g,"")
+    .replace(/(\d)\s*[x*]\s*(\d)/g,"$1*$2")
     .replace(/[\u00a3$\u20ac\u00b0%"']/g,"")
     .replace(/\s+|,/g,"")
     .replace(/^the/,"").replace(/\.$/,"");
@@ -310,6 +381,7 @@ function accepts(ans){
   const a=strip(ans), out=[a];
   const par=a.match(/^([^(]+)\(/);        if(par) out.push(par[1]);
   const eq=a.split("=");                  if(eq.length>1) out.push(eq[eq.length-1]);
+  if(/^[\u00a3$]?[\d.\u2212-]/.test(a)) out.push(a.replace(/\s+[a-z]+(\/[a-z]+)?[\u00b2\u00b3]?$/i,""));
   return out.map(norm).filter(Boolean);
 }
 function graded(typed,ans){
@@ -340,7 +412,7 @@ function session(el,ids,label,updates,scored){
     return `<div class="prog"><i style="width:${i/ids.length*100}%"></i></div>
       <div class="card">
         <div class="meta"><span>${T[d[1]]} · #${d[0]}</span>
-          <span class="star">${"★".repeat(d[6])}${st.b===5?" &nbsp;mastered":""}</span></div>
+          <span class="star">${d[7]?'<span class="given">GIVEN</span> ':""}${"★".repeat(d[6])}${st.b===5?" &nbsp;mastered":""}</span></div>
         <div class="ask">${d[4]}</div>
         <div id="body"></div>
       </div>`;
@@ -458,12 +530,12 @@ function session(el,ids,label,updates,scored){
 
 /* ---------- BROWSE ---------- */
 function browse(el){
-  setTitle("All 75 formulas","Tap a card to show its answer");
+  setTitle("All "+D.length+" formulas","Tap a card to show its answer");
   let h="",last=-1;
   D.forEach(d=>{
     if(d[1]!==last){h+=`<div class="grp">${d[1]+1}. ${T[d[1]]}</div>`;last=d[1]}
     h+=`<div class="row" data-i="${d[0]}">
-      <div class="id">#${d[0]} <span class="star">${"★".repeat(d[6])}</span></div>
+      <div class="id">#${d[0]} <span class="star">${"★".repeat(d[6])}</span>${d[7]?' <span class="given">GIVEN</span>':""}</div>
       <div class="fm">${d[3]}</div>
       <div class="qq">${d[4]}</div>
       <div class="aa">→ ${d[5]}</div></div>`;
@@ -479,7 +551,7 @@ function stats(el){
   const names=["New / wrong","Learning","Getting there","Nearly there","Mastered"];
   let h="";
   box.forEach((v,i)=>{h+=`<div class="bar"><span class="bn">${names[i]}</span>
-    <span class="bt"><i style="width:${v/75*100}%"></i></span><span class="bv">${v}</span></div>`});
+    <span class="bt"><i style="width:${v/D.length*100}%"></i></span><span class="bv">${v}</span></div>`});
   const weak=D.filter(d=>S.c[d[0]].seen>0&&S.c[d[0]].miss/S.c[d[0]].seen>=.4)
               .sort((a,b)=>S.c[b[0]].miss-S.c[a[0]].miss).slice(0,12);
   h+=`<div class="seglab">Most often missed</div>`;
