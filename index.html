@@ -571,7 +571,14 @@ function stats(el){
 /* ---------- BOOT ---------- */
 home();
 if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  /* when a newer version takes over, reload once so it shows straight away */
+  let hadController=!!navigator.serviceWorker.controller, reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(hadController&&!reloaded){reloaded=true;location.reload()}
+    hadController=true;
+  });
+  navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"})
+    .then(r=>{try{r.update()}catch(e){}}).catch(()=>{});
 }
 </script>
 </body>
