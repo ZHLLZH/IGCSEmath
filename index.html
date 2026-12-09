@@ -89,7 +89,8 @@ sup{font-size:66%}
 .acts{display:flex;gap:9px;margin-top:14px}
 .acts button{flex:1;padding:16px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);
   font-size:15px;font-weight:600;cursor:pointer}
-.show{background:var(--ink);color:#fff;border-color:var(--ink)}
+.show,.acts .show{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acts .skip{flex:0 0 34%;color:var(--mid);font-weight:500}
 .yes{color:var(--ok);border-color:#bfe0c8}
 .no{color:var(--no);border-color:#eecccc}
 
@@ -326,7 +327,7 @@ function options(d){
 }
 
 function session(el,ids,label,updates,scored){
-  let i=0,ok=0,hinted=false;
+  let i=0,ok=0,hinted=false,skipped=0;
   draw();
 
   function pickMode(d){
@@ -361,7 +362,9 @@ function session(el,ids,label,updates,scored){
        <div class="tip">Work it out on paper first. No calculator. Type root3 for √3.</div>
        <button class="hintbtn" id="hb">Show me the rule I need</button>`;
     el.insertAdjacentHTML("beforeend",
-      `<div class="acts"><button class="show" id="go">Check my answer</button></div>`);
+      `<div class="acts"><button class="skip" id="sk">Skip ›</button>
+       <button class="show" id="go">Check my answer</button></div>`);
+    document.getElementById("sk").onclick=skip;
     const inp=document.getElementById("in");
     document.getElementById("hb").onclick=()=>{
       hinted=true;
@@ -400,7 +403,11 @@ function session(el,ids,label,updates,scored){
     document.getElementById("body").innerHTML=
       `<div class="tip" style="margin:14px 0 2px">Which rule do you need here?</div>`+
       opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("");
+    el.insertAdjacentHTML("beforeend",
+      `<div class="acts" id="skrow"><button class="skip" id="sk">Skip ›</button></div>`);
+    document.getElementById("sk").onclick=skip;
     [...el.querySelectorAll(".opt")].forEach(b=>b.onclick=()=>{
+      const sr=document.getElementById("skrow"); if(sr) sr.remove();
       const right=opts[b.dataset.k]===d[3];
       [...el.querySelectorAll(".opt")].forEach(x=>{
         x.disabled=true;
@@ -416,6 +423,9 @@ function session(el,ids,label,updates,scored){
       try{document.getElementById("nx").scrollIntoView({block:"nearest"})}catch(e){}
     });
   }
+
+  /* ---- skip: move on without scoring; the card stays due ---- */
+  function skip(){ skipped++; i++; draw(); }
 
   /* ---- scoring ---- */
   function mark(good){
@@ -436,7 +446,7 @@ function session(el,ids,label,updates,scored){
     const weak=ids.filter(id=>S.c[id].b<=2);
     el.innerHTML=`
       <div class="score">${ok}/${ids.length}</div>
-      <div class="scoresub">${scored?pct+"% correct":"Session complete"}</div>
+      <div class="scoresub">${scored?pct+"% correct":"Session complete"}${skipped?" · "+skipped+" skipped":""}</div>
       ${weak.length?`<div class="note"><b>Still weak — go back to these:</b><br>
         ${weak.map(m=>"#"+m).join(", ")}</div>`:`<div class="note">Nothing weak left in this set. Good.</div>`}
       <button class="btn" id="ag"><b>Go again</b><span>Same set, reshuffled</span></button>

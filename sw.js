@@ -1,6 +1,6 @@
 // Optional: makes the app work with no connection at all.
 // Drop this next to index.html. Bump CACHE when you edit index.html.
-const CACHE = "igcse0580-v1";
+const CACHE = "igcse0580-v2";
 
 self.addEventListener("install", e => {
   self.skipWaiting();
